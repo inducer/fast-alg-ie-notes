@@ -7799,6 +7799,257 @@ together to obtain the /Magnetic Field Integral Equation/ (/MFIE/):
 \[\B{n} \times \B{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \B{n} \times
    (\tmop{PV}) \B{\nabla } \times S_k \B{J}_s . \]
 
-*** Stokes flow
+** Stokes flow
+*** Stokes: Physical Setup
 
-(see project presentation)
+Steady Navier–Stokes, \(\mathrm{Re}=\rho UL/\mu\ll1\) (i.e., drop nonlinear inertial term):
+\[
+-\mu\Delta \B{u}+\nabla p=0,\qquad \nabla\cdot \B{u}=0.
+\]
+Prescribe
+\[
+\B{u}=\B{g}=\B{U}+\B{\Omega}\times(\B{x}-\B{c})\quad\text{on }\Gamma,
+\qquad \B{u},p\to0\quad\text{at infinity}.
+\]
+*Resistance problem:* prescribed particle motion, unknown drag and torque.
+
+*** Pressure
+
+Pressure adjusts the acceleration so that the velocity remains divergence-free.
+
+For example, write the unsteady momentum equation as
+\[
+\rho\,\partial_t\B u=\B f+\mu\Delta\B u-\nabla p.
+\]
+Taking divergence and requiring \(\partial_t(\nabla\cdot\B u)=0\) gives
+\[
+\boxed{\Delta p=\nabla\cdot\B f.}
+\]
+Thus pressure supplies precisely the gradient force needed to cancel the divergence-producing part of the other forces. Boundary conditions also enter through the boundary conditions for \(p\).
+
+\medskip
+For steady Stokes flow, the same mechanism appears as the coupled system
+\[
+-\mu\Delta\B u+\nabla p=\B f,\qquad
+\nabla\cdot\B u=0.
+\]
+We solve for \(p\) alongside \(\B u\) so that both momentum balance and incompressibility hold. 
+
+# Even when \(\B f=0\), so that \(\Delta p=0\), boundary conditions can require a nonconstant pressure.
+
+# Pressure does **no work on volume-preserving interior motions**:
+# \[
+# (-pI):\nabla\B u=-p\,\nabla\cdot\B u=0.
+# \]
+# This is characteristic of a constraint force: it enforces the allowed motion without dissipating energy.
+
+*** Stress and Strain
+
+\(E\) is the **rate-of-strain tensor** (internal forces), the symmetric part of the velocity gradient:
+\[
+E(\B u)=\frac12\left(\nabla\B u+(\nabla\B u)^T\right),
+\qquad
+E_{ij}=\frac12(\partial_j u_i+\partial_i u_j).
+\]
+It measures local deformation of the fluid. A rigid translation or rotation has \(E=0\).
+
+\medskip
+The **stress tensor** (resulting deformation) is
+\[
+\sigma=-pI+2\mu E(\B u).
+\]
+The first term is pressure; the second is viscous stress.
+
+*** Towards Neumann Data
+
+**Traction vector:**
+\[
+\B t=\sigma\B n
+=-p\B n+\mu\left(\nabla\B u+(\nabla\B u)^T\right)\B n
+\]
+force per unit area across a surface with unit normal \(\B n\).
+
+- Normal component: normal stress
+- tangential component: shear stress.
+
+With \(\B n\) pointing from the body into the fluid, \(\B t\) is the force per
+area exerted by the fluid on the body.
+
+\medskip
+Natural analogue of Neumann data because, via integration by parts, gives, for a divergence-free test field \(\B v\),
+\[
+2\mu\int_\Omega E(\B u):E(\B v)\,dx
+=\int_{\partial \Omega}\B t\cdot\B v\,dS
+\]
+for homogeneous Stokes flow, using the outward normal of \(\Omega\).
+
+Thus **velocity and traction are the Cauchy data**, just as a scalar field and its
+normal flux form the boundary pair for Laplace’s equation.
+
+# Prescribing \(\partial_n\B u\) alone omits pressure and part of the viscous force.
+
+*** BVP uniqueness: dissipation replaces the scalar energy argument
+
+For any bounded fluid region \(\Omega\), integration by parts gives
+\[
+2\mu\int_\Omega|E(\B{u})|^2\,dx
+=\int_{\partial \Omega}\B{u}\cdot\sigma \B{n}_D\,dS.
+\]
+Apply this to the difference of two solutions in a truncated exterior domain. With
+\[
+\B{u}=O(r^{-1}),\qquad \nabla \B{u},p=O(r^{-2}),
+\]
+the boundary term at infinity vanishes. Homogeneous Dirichlet data imply \(E(\B{u})=0\).
+
+Now the interesting distinction:
+\[
+E(\B{u})=0\quad\Longrightarrow\quad \B{u}=\B{a}+\B{b}\times \B{x}.
+\]
+Zero strain permits **rigid motion**, rather than only constants. Decay eliminates that motion; \(p\to0\) fixes pressure.
+
+*** Stokeslet
+
+Put \(\B{r}=\B{x}-\B{y}\). Display
+\[
+G_{ij}(\B{r})=\frac1{8\pi\mu}
+\left(\frac{\delta_{ij}}{|\B{r}|}
++\frac{r_ir_j}{|\B{r}|^3}\right),
+\qquad
+P_j(\B{r})=\frac{r_j}{4\pi|\B{r}|^3}.
+\]
+Then \(\B{u}=G\B{f},\ p=\B{P}\cdot \B{f}\) solves the point-force problem
+\[
+-\mu\Delta \B{u}+\nabla p=\B{f}\delta_y,\qquad \nabla\cdot \B{u}=0.
+\]
+
+Superpose point forces:
+\[
+(\mathcal S\B{q})_i(\B{x})=\int_\Gamma G_{ij}(\B{x}-\B{y})q_j(\B{y})\,dS_y.
+\]
+Each velocity potential carries an associated pressure potential.
+
+# **Teaching emphasis:** this is a tensor fundamental solution, and its anisotropy is essential. Three independent Laplace single layers would not enforce incompressibility.
+
+*** The Double Layer and the Jump Relations
+
+Choose the convention
+\[
+(\mathcal D\B{q})_i(\B{x})=\frac{3}{4\pi}
+\int_\Gamma
+\frac{r_ir_j(\B{r}\cdot \B{n}_y)}{|\B{r}|^5}q_j(\B{y})\,dS_y.
+\]
+This is the stresslet double layer. Let \(+\) denote the exterior trace and \(-\) the interior trace. With traction on both sides measured using the same \(\B{n}\),
+\begin{align*}
+\gamma^\pm\mathcal S\B{q}&=V\B{q},\\
+\gamma^\pm\mathcal D\B{q}&=(\pm\tfrac12I+K)\B{q},\\
+\B{t}^+(\mathcal S\B{q})-\B{t}^-(\mathcal S\B{q})&=-\B{q},\\
+\B{t}^+(\mathcal D\B{q})-\B{t}^-(\mathcal D\B{q})&=0.
+\end{align*}
+The scalar pattern survives: single-layer velocity is continuous; double-layer
+traction is continuous. These formulas include the associated pressures.
+# https://web.ma.utexas.edu/users/og/PUBLICATIONS/paper_StokesBIE.pdf
+
+*** Trying a Representations
+
+Try \(\B{u}=\mathcal D\B{q}\). Enforcing velocity gives
+\[
+\boxed{(\tfrac12I+K)\B{q}=\B{g}.}
+\]
+
+Your previous normal–chord cancellation argument transfers directly:
+\[
+(\B{x}-\B{y})\cdot \B{n}_y=O(|\B{x}-\B{y}|^2).
+\]
+Consequently,
+\[
+\frac{r_ir_j(\B{r}\cdot \B{n}_y)}{|\B{r}|^5}=O(|\B{r}|^{-1})
+\quad\text{on }\Gamma.
+\]
+This is weakly singular on a surface, and \(K\) is compact on the usual spaces for smooth \(\Gamma\).
+
+*** Translating Sphere?
+
+It cannot describe a translating sphere!
+
+A pure double-layer flow has
+\[
+\B{F}=\int_\Gamma \B{t}^+\,dS=0,\qquad
+\B{T}=\int_\Gamma(\B{x}-\B{c})\times \B{t}^+\,dS=0.
+\]
+A short explanation uses traction continuity: replace \(\B{t}^+\) by \(\B{t}^-\), then apply interior force and torque balance. Symmetry of \(\sigma\) gives torque balance.
+
+Ordinary particle translation produces nonzero drag. Thus **second kind does not
+imply that the representation is complete**. The exterior double-layer equation
+also has the six rigid motions as null densities. This force/torque deficiency
+motivates the completed-double-layer method.
+
+# [Wiley Online Library](https://onlinelibrary.wiley.com/doi/full/10.1002/fld.4970?utm_source=chatgpt.com)
+
+*** Accouting for Rigid Motion
+
+Take
+\[
+\B{u}=\mathcal D\B{q}+\eta\mathcal S\B{q},\qquad \eta>0,
+\]
+with the corresponding pressure combination. Here \(\eta\) has units \(\mu/\text{length}\); after nondimensionalization it can simply be a positive constant.
+
+The BIE is
+\[
+\boxed{(\tfrac12I+K+\eta V)\B{q}=\B{g}.}
+\]
+Both \(K\) and \(V\) are compact for smooth boundaries, so it remains second
+kind. The single layer supplies the missing force and torque. This is the
+Hebeker combined-potential formulation.
+# [web.ma.utexas.edu](https://web.ma.utexas.edu/users/og/PUBLICATIONS/paper_StokesBIE.pdf)
+
+*** BIE uniqueness in one energy calculation; then Fredholm
+
+Suppose \(\B{g}=0\). Exterior BVP uniqueness gives
+\[
+\B{u}^+=0,\qquad p^+=0,\qquad \B{t}^+=0.
+\]
+The jump relations imply
+\[
+\B{u}^+-\B{u}^-=\B{q},\qquad \B{t}^+-\B{t}^-=-\eta \B{q}.
+\]
+Hence, for the same potentials evaluated inside the body,
+\[
+\B{u}^-=-\B{q},\qquad \B{t}^-=\eta \B{q}=-\eta \B{u}^-.
+\]
+Apply the interior energy identity:
+\[
+2\mu\int_B|E(\B{u}^-)|^2\,dx
+=-\eta\int_\Gamma|\B{u}^-|^2\,dS.
+\]
+Both sides force \(\B{u}^-|_\Gamma=0\), so \(\B{q}=0\).
+
+*** Other Problems
+
+
+| Problem        | Given                           | Find                       |
+|----------------+---------------------------------+----------------------------|
+| Mobility       | Forces $\B F$, torques $\B T$    | Velocities $\B U,\B\Omega$  |
+| Swimming       | Shape change or slip            | $\B U,\B\Omega$            |
+| Imposed flow   | $\B u^\infty$, loads or motion   | Disturbance, response      |
+| Interior flow  | Wall velocity                   | $\B u,p$                   |
+| Traction       | Traction $\B t$                 | $\B u,p$                   |
+| Mixed BCs      | $\B u$ or $\B t$ on each part    | Remaining data, flow       |
+| Two fluids     | Interface, $\mu^\pm$, $[\B t]$  | $\B u^\pm,p^\pm$           |
+| Free boundary  | Initial shape, interface forces | Flow, interface motion     |
+| Membrane       | Shape, elastic law              | Flow, deformation          |
+*** Stokes’ paradox: exterior flow in 2D
+
+For a stationary disk in a uniform stream, the steady Stokes problem
+\[
+-\mu\Delta\B u+\nabla p=0,\qquad \nabla\cdot\B u=0,
+\qquad
+\B u|_\Gamma=0,\qquad
+\B u\to\B U\ne0
+\]
+has **no solution in two dimensions**.
+
+- The 2D Stokeslet grows like \(\log r\): nonzero net force produces a velocity incompatible with a constant far field.
+- In 3D, the Stokeslet decays like \(1/r\), so drag and a uniform far field coexist.
+- **Physical resolution:** however small the Reynolds number, inertia matters sufficiently far away. Neglecting it throughout an unbounded 2D domain is inconsistent.
+
+For BIEs: 2D exterior problems require special attention; Oseen equations offer a solution. (`Oseenlet')
