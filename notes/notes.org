@@ -6386,7 +6386,7 @@ Can the density be convergent in the \(\|\cdot \|_\infty\) sense?
 
 Conditioning of the discrete system?
 
-GMRES will flail and break, because it sees \(\ell ^2 \sim l^\infty  \sim  L^\infty\) convergence.
+GMRES will flail and break, because it sees \(\ell ^2 \sim \ell^\infty  \sim  L^\infty\) convergence.
 
 Make GMRES `see' \(L^2\) convergence by redefining density DOFs:
 \[\overline{\B{\sigma }}_h \assign
