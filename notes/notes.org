@@ -7807,6 +7807,18 @@ together to obtain the /Magnetic Field Integral Equation/ (/MFIE/):
 \[\B{n} \times \B{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \B{n} \times
    (\tmop{PV}) \B{\nabla } \times S_k \B{J}_s . \]
 
+*** MFIE: Possible Issues
+
+- **Cancellation:** \(\nabla_\Gamma\cdot\B J=O(\omega)\) hides in \(\B J=O(1)\);
+  recovering \(\rho=(i\omega)^{-1}\nabla_\Gamma\cdot\B J\) amplifies errors.
+  Solving independently for \(\rho\) avoids this.
+
+- **Static nonuniqueness:** Global circulating currents and equilibrium charges
+  become undetermined as \(\omega\to0\); prescribe fluxes through handles and
+  total charge per conductor.
+
+Two brands of *low-frequency breakdown*, EFIE has a few more.
+
 ** Stokes flow
 *** Stokes: Physical Setup
 
