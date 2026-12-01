@@ -6141,14 +6141,15 @@ Assumption \eqref{eq:bounded-quad-weights} is important to make all this work!
 - Interpolators ("collocation projection"): Also projections
 - *Projection method:* \(P_nA \phi_n=P_n f\) \((\#)\)
 
-Define convergence:
-#+LATEX: \begin{hidden}
-*Convergent* if there exists \(n_0\in \mathbb N_0\) so that for \(n\ge n_0\)
-- for each \(f\in A(X)\) \((\#)\) has a unique solution \(\phi_n\)
-- \(\phi_n\to\phi\), where \(A\phi =f\).
+# Define convergence:
+# #+LATEX: \begin{hidden}
+# *Convergent* if there exists \(n_0\in \mathbb N_0\) so that for \(n\ge n_0\)
+# - for each \(f\in A(X)\) \((\#)\) has a unique solution \(\phi_n\)
+# - \(\phi_n\to\phi\), where \(A\phi =f\).
+# 
+# I.e. functionwise convergence.
+# #+LATEX: \end{hidden}
 
-I.e. functionwise convergence.
-#+LATEX: \end{hidden}
 *** Assumptions on the Approximation Spaces
     
 What's needed of \(X_n\) so that it can even approximate the solution?
