@@ -6846,7 +6846,7 @@ the exterior $\Omega^+$ onto the exterior of the unit disk.
 \bigskip
 [Wala, K `18]
 
-*** QBX and Conformal Mapping
+*** QBX and Conformal Mapping :noexport:
 
 #+BEGIN_EXPORT latex
 \begin{algorithmic}
@@ -6871,7 +6871,7 @@ the exterior $\Omega^+$ onto the exterior of the unit disk.
 \end{algorithmic}
 #+END_EXPORT
 
-** QBX Acceleration
+** QBX Acceleration :noexport:
 *** Local QBX: Viewing QBX as a Local Correction
 
 What happens if one attempts to use QBX quadrature as a 'local correction'?
@@ -7444,7 +7444,7 @@ QBX locals /near/ box locals:
 [[./media/curve-interaction-lists.pdf]]
 #+END_CENTER
 
-** Reducing Complexity through better Expansions
+** Reducing Complexity through better Expansions :noexport:
 *** Spherical Harmonic Expansions: Notation
 **** Notation
      :PROPERTIES:
@@ -7535,7 +7535,7 @@ First use in `local' QBX: [Siegel, Tornberg '17]
 
   2D/3D analysis
 
-** Results: Layer Potentials
+** Results: Layer Potentials :noexport:
 *** Layer Potentials: Accuracy (2D GIGAQBX)
 
 # warning: functional blank line
@@ -7726,7 +7726,7 @@ $\gamma_2,\gamma_4,\dots,\gamma_{10}$.
   \end{tikzpicture}
 }
 #+END_EXPORT
-** Results: Poisson
+** Results: Poisson :noexport:
 *** Poisson: 3D, CAD Geometry
 
 #+ATTR_LATEX: :height 7cm
