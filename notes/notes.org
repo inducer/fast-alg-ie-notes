@@ -6832,7 +6832,7 @@ Fortunately: Jump relations are known--e.g.
 
 /Alternative:/ Two-sided average \(\to\) Preferred because of conditioning
   
-*** Understanding Truncation Behavior
+*** Understanding Truncation Behavior :noexport:
 
 Let $\Gamma=\partial\Omega^-$ be piecewise $C^2$ with no inward
 facing cusps.  Let $\Psi$ be the exterior Riemann map  that maps
