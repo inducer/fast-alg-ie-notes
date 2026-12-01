@@ -6219,33 +6219,40 @@ Relationship to conditioning?
 
 *** Norm Convergence of Inverses
 
-\(X\), \(Y\) Banach spaces, \(A:X\to Y\) bounded, \(A^{-1}\) bounded
+\(X\), \(Y\) Banach spaces, \(A, A_n:X\to Y\) bounded linear operators,
+\(A\) bijective with bounded inverse
 #+LATEX: \begin{theorem}[Norm Convergence of Inverses {\scriptsize [Kress LIE 3rd ed. Thm. 10.1]}]
-If \(\norm{A_n-A}\to 0\) as \(n\to\infty\). Then for sufficiently large \(n\), \(A_n^{-1}\)
-exists and is bounded by
+If \(\norm{A_n-A}\to 0\) as \(n\to\infty\), then for sufficiently large \(n\),
+\(\norm{A^{-1}(A_n-A)}<1\), and \(A_n^{-1}\) exists and is bounded by
 \[ \norm{A_n^{- 1}} \leqslant \frac{\norm{A^{- 1}}}{1 - \norm{A^{- 1} (A_n -
    A)}} . \]
-For $A \varphi = f$ and $A_n \varphi_n = f_n$, we have the estimate
+Moreover, \(\norm{A_n^{-1}-A^{-1}}\to 0\) as \(n\to\infty\).
+For $f, f_n\in Y$, $A \varphi = f$ and $A_n \varphi_n = f_n$, we have, for these \(n\), the estimate
 \[ \norm{\varphi_n - \varphi} \leqslant \frac{\norm{A^{- 1}}}{1 - \norm{A^{-
    1} (A_n - A)}} \left[ \norm{(A_n - A) \varphi} + \norm{f_n - f} \right] .
 \]
 #+LATEX: \end{theorem}
 *** Norm Convergence of Inverses: Proof
 
-Prove the result:
-#+LATEX: \begin{hidden}
-Note: $I - A^{- 1} (A_n - A) = A^{- 1} A_n$.
+Algebra: $I + A^{- 1} (A_n - A) = A^{- 1} A_n$.
 
 \medskip
-Neumann series: If $\norm{A^{- 1} (A_n - A)} < 1$, then $[I - A^{- 1} (A_n -
-A)]^{- 1}$ exists and
-\[ \norm{[I - A^{- 1} (A_n - A)]^{- 1}} \leqslant \frac{1}{1 - \norm{A^{- 1}
+Since $\norm{A^{-1}(A_n-A)}\leqslant\norm{A^{-1}}\norm{A_n-A}\to 0$,
+this norm is less than $1$ for sufficiently large $n$.
+
+\medskip
+Neumann series: For these $n$, $[I + A^{- 1} (A_n - A)]^{- 1}$ exists and
+\[ \norm{[I + A^{- 1} (A_n - A)]^{- 1}} \leqslant \frac{1}{1 - \norm{A^{- 1}
    (A_n - A)}} . \]
-But $[I - A^{- 1} (A_n - A)]^{- 1} A^{- 1} = A_n$, hence the bound.
-
-\medskip
-For the error estimate, consider $A_n (\varphi_n - \varphi) = f_n - f + (A - A_n) \varphi$.
-#+LATEX: \end{hidden}
+Thus $A_n^{-1} = [I + A^{- 1} (A_n - A)]^{- 1} A^{- 1}$, yielding the bound.
+The identity 
+\[A_n^{-1}-A^{-1}=A_n^{-1}(A-A_n)A^{-1}
+\]
+gives
+\[ \norm{A_n^{-1}-A^{-1}} \leqslant
+   \frac{\norm{A^{-1}}^2\norm{A_n-A}}{1-\norm{A^{-1}(A_n-A)}}\to 0. \]
+# For the error estimate, use $A_n (\varphi_n - \varphi) = f_n - f + (A - A_n) \varphi$,
+# apply $A_n^{-1}$, and take norms.
 
 *** Projection Methods for Second Kind
 
@@ -6299,7 +6306,7 @@ Consider $P_n$ applied to the continuous IE:
 \end{eqnarray*}
 Subtract the latter from the projection method:
 \[(I - P_n A) (\varphi_n - \varphi) = P_n \varphi - \varphi.\]
-That and the uniform boundedness gives the error estimate.
+That and uniform boundedness gives the error estimate.
 #+LATEX: \end{hidden}
 
 *** Perturbations of Projection Methods for Second Kind
