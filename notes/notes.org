@@ -7976,7 +7976,7 @@ Try \(\B{u}=\mathcal D\B{q}\). Enforcing velocity gives
 \boxed{(\tfrac12I+K)\B{q}=\B{g}.}
 \]
 
-Your previous normal–chord cancellation argument transfers directly:
+Normal–chord cancellation:
 \[
 (\B{x}-\B{y})\cdot \B{n}_y=O(|\B{x}-\B{y}|^2).
 \]
