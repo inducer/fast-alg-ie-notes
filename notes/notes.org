@@ -7733,7 +7733,7 @@ $\gamma_2,\gamma_4,\dots,\gamma_{10}$.
 [[./media/betterplane-poisson.png]]
 Volume degree: 7 $\cdot$ Boundary degree: 6 $\cdot$ QBX order: 3
 
-* Going General: More PDEs
+* Going General: More Problems, More PDEs
   :PROPERTIES:
   :RELATE_TREE_SECTION_NAME: general
   :RELATE_TREE_SECTION_OPENED: true
@@ -7769,34 +7769,35 @@ Two options:
 
 - Surface nonlinear eigenvalue problem with Helmholtz kernel
 
-*** Maxwell's equations
+** Maxwell's Equations
+*** Maxwell's Scattering
 
 *Example:* Solve a scattering problem from a perfect electric
 conductor.
 
-Use /Vector Potential/ \(\vec{A}\) to represent magnetic field:
-\[\vec{H} = \vec{\nabla } \times \vec{A}, \]
+Use /Vector Potential/ \(\B{A}\) to represent magnetic field:
+\[\B{H} = \B{\nabla } \times \B{A}, \]
 where
-\[\triangle \vec{A} + k^2 \vec{A} = \vec{0} . \]
-Since \(\vec{A}\) solves vector Helmholtz, simply represent as
-\[\vec{A} (x) = S_k \vec{J}_s, \]
-where \(\overrightarrow{J_{}}_s\) (physically) amounts to a surface
+\[\triangle \B{A} + k^2 \B{A} = \B{0} . \]
+Since \(\B{A}\) solves vector Helmholtz, simply represent as
+\[\B{A} (x) = S_k \B{J}_s, \]
+where \(\B{J}_s\) (physically) amounts to a surface
 /current density/.
 
 *** Maxwell's: Towards the MFIE
 Then use
 
 - the /continuity condition/
-  \[\vec{n} \times [\vec{H}_{\tmop{tot}}] = \vec{J}_s, \]
+  \[\B{n} \times [\B{H}_{\tmop{tot}}] = \B{J}_s, \]
 - the /extinction theorem/ for perfect electrical conductors:
-  \[\vec{H}_{\tmop{tot}}^- = \vec{0} \]
+  \[\B{H}_{\tmop{tot}}^- = \B{0} \]
   inside the scatterer.
 
 - the jump conditions
 
 together to obtain the /Magnetic Field Integral Equation/ (/MFIE/):
-\[\vec{n} \times \vec{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \vec{n} \times
-   (\tmop{PV}) \vec{\nabla } \times S_k \vec{J}_s . \]
+\[\B{n} \times \B{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \B{n} \times
+   (\tmop{PV}) \B{\nabla } \times S_k \B{J}_s . \]
 
 *** Stokes flow
 
