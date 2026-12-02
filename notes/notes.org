@@ -7747,36 +7747,6 @@ Volume degree: 7 $\cdot$ Boundary degree: 6 $\cdot$ QBX order: 3
   :RELATE_TREE_SECTION_OPENED: true
   :END:
 
-*** TODO Conformal mapping
-*** Inhomogeneous Problems
-
-*Example:* Poisson
-\[\triangle u = f, \qquad u = g \text{ on \(\partial \Omega\)} . \]
-Steps:
-
-1. Solve the PDE (without the boundary condition) using the free-space
-  Green's function \(G\):
-  \[\tilde {u} = G \ast f, \]
-  where `\(\ast\)' represents convolution.
-
-1. Solve
-  \[\triangle \hat {u} = 0, \qquad \hat {u} = g - \tilde {u} \text{ on \(\partial         \Omega\)} \]
-  using a boundary integral equation.
-
-1. Add
-  \[u = \tilde {u} + \hat {u}, \]
-  which solves the Poisson problem.
-
-*** Eigenvalue Problems
-
-*Example:* Solve
-\[\triangle u = \lambda u. \]
-Two options:
-
-- Volume linear eigenvalue problem with Laplace kernel
-
-- Surface nonlinear eigenvalue problem with Helmholtz kernel
-
 ** Maxwell's Equations
 *** Maxwell's Scattering
 
@@ -8073,3 +8043,34 @@ has **no solution in two dimensions**.
 - **Physical resolution:** however small the Reynolds number, inertia matters sufficiently far away. Neglecting it throughout an unbounded 2D domain is inconsistent.
 
 For BIEs: 2D exterior problems require special attention; Oseen equations offer a solution. (`Oseenlet')
+
+** Other Types of PDE BVP Problems
+*** TODO Conformal mapping
+*** Inhomogeneous Problems
+
+*Example:* Poisson
+\[\triangle u = f, \qquad u = g \text{ on \(\partial \Omega\)} . \]
+Steps:
+
+1. Solve the PDE (without the boundary condition) using the free-space
+  Green's function \(G\):
+  \[\tilde {u} = G \ast f, \]
+  where `\(\ast\)' represents convolution.
+
+1. Solve
+  \[\triangle \hat {u} = 0, \qquad \hat {u} = g - \tilde {u} \text{ on \(\partial         \Omega\)} \]
+  using a boundary integral equation.
+
+1. Add
+  \[u = \tilde {u} + \hat {u}, \]
+  which solves the Poisson problem.
+
+*** Eigenvalue Problems
+
+*Example:* Solve
+\[\triangle u = \lambda u. \]
+Two options:
+
+- Volume linear eigenvalue problem with Laplace kernel
+
+- Surface nonlinear eigenvalue problem with Helmholtz kernel
