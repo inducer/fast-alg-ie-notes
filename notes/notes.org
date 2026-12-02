@@ -7965,23 +7965,17 @@ Prescribe
 
 Pressure adjusts the acceleration so that the velocity remains divergence-free.
 
-For example, write the unsteady momentum equation as
+Unsteady momentum equation:
 \[
 \rho\,\partial_t\B u=\B f+\mu\Delta\B u-\nabla p.
 \]
-Taking divergence and requiring \(\partial_t(\nabla\cdot\B u)=0\) gives
-\[
-\boxed{\Delta p=\nabla\cdot\B f.}
-\]
-Thus pressure supplies precisely the gradient force needed to cancel the divergence-producing part of the other forces. Boundary conditions also enter through the boundary conditions for \(p\).
+Take divergence and require
+\[\partial_t(\nabla\cdot\B u)=0: \Delta p=\nabla\cdot\B f. \]
 
-\medskip
-For steady Stokes flow, the same mechanism appears as the coupled system
-\[
--\mu\Delta\B u+\nabla p=\B f,\qquad
-\nabla\cdot\B u=0.
-\]
-We solve for \(p\) alongside \(\B u\) so that both momentum balance and incompressibility hold. 
+- Pressure supplies precisely the gradient force needed to cancel the divergence-producing part of the 
+  other forces
+  - just like a Lagrange multiplier absorbs off-constraint parts of the gradient
+- $p$ may also have BCs on it
 
 # Even when \(\B f=0\), so that \(\Delta p=0\), boundary conditions can require a nonconstant pressure.
 
@@ -7993,20 +7987,19 @@ We solve for \(p\) alongside \(\B u\) so that both momentum balance and incompre
 
 *** Stress and Strain
 
-\(E\) is the **rate-of-strain tensor** (internal forces), the symmetric part of the velocity gradient:
+\(E\) is the **rate-of-strain tensor** (internal forces)/symmetric part of $\nabla \B u$:
 \[
-E(\B u)=\frac12\left(\nabla\B u+(\nabla\B u)^T\right),
-\qquad
-E_{ij}=\frac12(\partial_j u_i+\partial_i u_j).
+E(\B u)=\frac12\left(\nabla\B u+(\nabla\B u)^T\right)
 \]
-It measures local deformation of the fluid. A rigid translation or rotation has \(E=0\).
+- It measures local deformation of the fluid.
+- A rigid translation or rotation has \(E=0\).
 
 \medskip
-The **stress tensor** (resulting deformation) is
+**Stress tensor**:
 \[
 \sigma=-pI+2\mu E(\B u).
 \]
-The first term is pressure; the second is viscous stress.
+Second term: viscous stress.
 
 *** Towards Neumann Data
 
