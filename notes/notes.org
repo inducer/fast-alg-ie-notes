@@ -7814,21 +7814,6 @@ together to obtain the /Magnetic Field Integral Equation/ (/MFIE/):
 \[\B{n} \times \B{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \B{n} \times
    (\tmop{PV}) \B{\nabla } \times S_k \B{J}_s . \]
 
-*** MFIE: Dealing with Spurious Resonances
-
-*Issue:* As for Helmholtz, interior cavity resonances can make the MFIE
-non-unique, even though the exterior scattering problem is unique.
-
-*Remedy:* Use a Maxwell /combined-field formulation/ (CFIE), analogous to
-mixing single- and double-layer potentials for Helmholtz.
-
-The associated interior problem has an /impedance/ boundary condition:
-no real-frequency cavity modes! This removes spurious resonances for \(k>0\).
-
-\medskip
-*Caveat:* Unlike the scalar case, the construction must respect Maxwell's
-vector structure.
-
 *** MFIE: Low-Frequency Breakdown
 
 - **Static nonuniqueness:** Global circulating currents and equilibrium charges
@@ -7842,8 +7827,6 @@ vector structure.
     +\frac{i}{\omega\epsilon}\nabla S_k(\nabla_\Gamma\cdot\B J).\]
   The cancellation is within the divergence: \(O(1)\) derivative contributions
   sum to \(O(\omega)\), with errors then amplified by \(1/\omega\).
-
-  \medskip below
 
 *** Charge--Current IE: Independent Charge Unknown
 
@@ -7886,8 +7869,83 @@ combined into the charge equation: no extra row, no division by \(\omega\).
     \quad\text{on each conductor (usually }Q_j=0\text{)}.\]
   # The paper uses /deflation/ to remove these near-null modes.
 
-- *Still needed:* Handle-flux constraints for nontrivial topology;
-  a /combined-field/ version to remove interior resonances.
+*** Charge--Current IE: Full PEC System
+
+Use scaled unknowns \(q=\rho/\epsilon\), \(\B j=Z\B J_s\), with
+\(\B n\cdot\B j=0\). Including the integral conservation relation:
+#+BEGIN_EXPORT latex
+\[\begin{pmatrix}
+  A_k & B_k\\
+  0 & C_k
+\end{pmatrix}
+\begin{pmatrix}q\\\B j\end{pmatrix}
+=\begin{pmatrix}
+  \B n\cdot\B E_{\tmop{inc}}^+\\
+  Z\B n\times\B H_{\tmop{inc}}^+
+\end{pmatrix},\]
+#+END_EXPORT
+where
+\[\begin{aligned}
+  A_k q&=(\tfrac12 I+K_k'-ikS_k)q,\\
+  B_k\B j&=S_k(\nabla_\Gamma\cdot\B j)
+    -ik\B n\cdot S_k\B j,\\
+  C_k\B j&=(\tfrac12 I-M_k)\B j.
+\end{aligned}\]
+The terms \(S_k(\nabla_\Gamma\cdot\B j)-ikS_kq\) enforce conservation
+within the first row, not as an extra equation.
+
+Fix \(\int_{\Gamma_j}q\,dS=Q_j/\epsilon\) on each conductor;
+handle-flux constraints are also needed for nontrivial topology.
+
+*** Charge--Current IE: Combined-Field Version
+
+Let \(P_t\B v=\B v-\B n(\B n\cdot\B v)\) be tangential projection.
+Combine the MFIE with the PEC condition \(P_t\B E_{\tmop{tot}}^+=0\):
+\[Z\bigl[\B J_s-\B n\times\B H_{\tmop{tot}}^+\bigr]
+  -P_t\B E_{\tmop{tot}}^+=0.\]
+Substituting the current--charge potentials gives the new /current row/:
+\[\begin{aligned}
+  (\tfrac12 I-M_k-ikP_t S_k)(Z\B J_s)
+    +P_t\nabla S_k(\rho/\epsilon)\\
+  =Z\B n\times\B H_{\tmop{inc}}^+
+    +P_t\B E_{\tmop{inc}}^+.
+\end{aligned}\]
+Keep the /charge row/, integral conservation relation, and total-charge
+constraints from the CCIE.
+
+- A spurious interior field must satisfy the /impedance/
+  condition \(P_t\B E^-+Z\B n\times\B H^-=0\): no real-frequency cavity modes.
+- *Low-frequency structure retained:* Independent charge, no \(1/\omega\);
+  the current diagonal retains \(\tfrac12 I\).
+
+[[[https://doi.org/10.1109/TAP.2005.861580][Taskinen--Ylä-Oijala `06, combined CCIE]]]
+
+*** Combined Charge--Current IE: Full PEC System
+
+With the same \(q=\rho/\epsilon\), \(\B j=Z\B J_s\), and blocks
+\(A_k,B_k,C_k\), the /combined/ system is
+#+BEGIN_EXPORT latex
+\[\begin{pmatrix}
+  A_k & B_k\\
+  P_t\nabla S_k & C_k-ikP_t S_k
+\end{pmatrix}
+\begin{pmatrix}q\\\B j\end{pmatrix}
+=\begin{pmatrix}
+  \B n\cdot\B E_{\tmop{inc}}^+\\
+  Z\B n\times\B H_{\tmop{inc}}^+
+    +P_t\B E_{\tmop{inc}}^+
+\end{pmatrix}.\]
+#+END_EXPORT
+
+- *Charge row unchanged:*
+  \[(\tfrac12 I+K_k'-ikS_k)q
+    +S_k(\nabla_\Gamma\cdot\B j)-ik\B n\cdot S_k\B j
+    =\B n\cdot\B E_{\tmop{inc}}^+.\]
+- *Current row changed:* Adds the electric tangential trace, coupling
+  charge back into the current equation and removing interior resonances.
+- *Same constraints:* \(\B n\cdot\B j=0\),
+  \(\int_{\Gamma_j}q\,dS=Q_j/\epsilon\), and any required handle fluxes.
+  No extra continuity row and no \(1/\omega\).
 
 ** Stokes flow
 *** Stokes: Physical Setup
