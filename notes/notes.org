@@ -7748,12 +7748,49 @@ Volume degree: 7 $\cdot$ Boundary degree: 6 $\cdot$ QBX order: 3
   :END:
 
 ** Maxwell's Equations
-*** Maxwell's Scattering
+*** Maxwell's Scattering: Exterior Problem
 
-*Example:* Solve a scattering problem from a perfect electric
-conductor.
+A bounded /perfect electric conductor/ (PEC) occupies \(D\), with smooth
+boundary \(\Gamma=\partial D\). The normal \(\B{n}\) points into the
+exterior \(\Omega^+=\mathbb{R}^3\setminus\overline D\).
 
-Use /Vector Potential/ \(\B{A}\) to represent magnetic field:
+Use time dependence \(e^{-i\omega t}\), \(\omega>0\), and constant exterior
+permittivity \(\epsilon>0\), permeability \(\mu>0\). Set
+\(k=\omega\sqrt{\epsilon\mu}\).
+
+Given an /incident/ field, seek the /scattered/ field, with
+\[\B{E}_{\tmop{tot}}=\B{E}_{\tmop{inc}}+\B{E}_{\tmop{sc}},\qquad
+  \B{H}_{\tmop{tot}}=\B{H}_{\tmop{inc}}+\B{H}_{\tmop{sc}}.\]
+Each field pair satisfies source-free Maxwell equations in \(\Omega^+\):
+\[\nabla\times\B{E}=i\omega\mu\B{H},\qquad
+  \nabla\times\B{H}=-i\omega\epsilon\B{E},\]
+\[\nabla\cdot\B{E}=0,\qquad \nabla\cdot\B{H}=0.\]
+
+*** Maxwell's Scattering: Boundary and Radiation Conditions
+
+The electric field has no tangential component on a PEC:
+\[\B{n}\times\B{E}_{\tmop{tot}}^+=\B{0}
+  \quad\Longleftrightarrow\quad
+  \B{n}\times\B{E}_{\tmop{sc}}^+
+  =-\B{n}\times\B{E}_{\tmop{inc}}^+\quad\text{on }\Gamma.\]
+Here \(+\) denotes the exterior trace; \(-\) will denote the interior trace.
+
+Only the scattered field is /outgoing/: with \(r=|x|\),
+\(\widehat{\B{x}}=x/r\), and impedance \(Z=\sqrt{\mu/\epsilon}\), impose the
+/Silver--Müller radiation condition/
+\[r\left(\B{H}_{\tmop{sc}}\times\widehat{\B{x}}
+  -Z^{-1}\B{E}_{\tmop{sc}}\right)\longrightarrow\B{0}
+  \qquad(r\to\infty),\]
+uniformly in direction. No incoming waves from infinity!
+
+*Boundary unknown:* the induced tangential surface current
+\[\B{J}_s=\B{n}\times\B{H}_{\tmop{tot}}^+,\qquad
+  \B{n}\cdot\B{J}_s=0.\]
+
+*** Maxwell's Scattering: Vector Potential
+
+Use /Vector Potential/ \(\B{A}\) to represent the scattered magnetic field
+\(\B{H}=\B{H}_{\tmop{sc}}\):
 \[\B{H} = \B{\nabla } \times \B{A}, \]
 where
 \[\triangle \B{A} + k^2 \B{A} = \B{0} . \]
