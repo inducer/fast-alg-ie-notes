@@ -7814,17 +7814,80 @@ together to obtain the /Magnetic Field Integral Equation/ (/MFIE/):
 \[\B{n} \times \B{H}_{\tmop{inc}}^+ = \frac{J_s}{2} - \B{n} \times
    (\tmop{PV}) \B{\nabla } \times S_k \B{J}_s . \]
 
-*** MFIE: Possible Issues
+*** MFIE: Dealing with Spurious Resonances
 
-- **Cancellation:** \(\nabla_\Gamma\cdot\B J=O(\omega)\) hides in \(\B J=O(1)\);
-  recovering \(\rho=(i\omega)^{-1}\nabla_\Gamma\cdot\B J\) amplifies errors.
-  Solving independently for \(\rho\) avoids this.
+*Issue:* As for Helmholtz, interior cavity resonances can make the MFIE
+non-unique, even though the exterior scattering problem is unique.
+
+*Remedy:* Use a Maxwell /combined-field formulation/ (CFIE), analogous to
+mixing single- and double-layer potentials for Helmholtz.
+
+The associated interior problem has an /impedance/ boundary condition:
+no real-frequency cavity modes! This removes spurious resonances for \(k>0\).
+
+\medskip
+*Caveat:* Unlike the scalar case, the construction must respect Maxwell's
+vector structure.
+
+*** MFIE: Low-Frequency Breakdown
 
 - **Static nonuniqueness:** Global circulating currents and equilibrium charges
   become undetermined as \(\omega\to0\); prescribe fluxes through handles and
   total charge per conductor.
+  [[[https://doi.org/10.1109/TMAG.2012.2223480][Epstein et al. `12]]]
 
-Two brands of *low-frequency breakdown*, EFIE has a few more.
+- **Cancellation:** \(\nabla_\Gamma\cdot\B J=O(\omega)\) hides in \(\B J=O(1)\);
+  recovering \(\rho=(i\omega)^{-1}\nabla_\Gamma\cdot\B J\) amplifies errors.
+  \[\B E_{\tmop{sc}}=i\omega\mu S_k\B J
+    +\frac{i}{\omega\epsilon}\nabla S_k(\nabla_\Gamma\cdot\B J).\]
+  The cancellation is within the divergence: \(O(1)\) derivative contributions
+  sum to \(O(\omega)\), with errors then amplified by \(1/\omega\).
+
+  \medskip below
+
+*** Charge--Current IE: Independent Charge Unknown
+
+For the PEC, solve for both \(\B J_s\) and the surface charge
+\(\rho=\epsilon\B n\cdot\B E_{\tmop{tot}}^+\). Represent
+\[\B H_{\tmop{sc}}=\nabla\times S_k\B J_s,\qquad
+  \B E_{\tmop{sc}}=i\omega\mu S_k\B J_s
+    -\epsilon^{-1}\nabla S_k\rho.\]
+*Key change:* No division by \(\omega\) to evaluate the electric field!
+
+Use the magnetic tangential trace (MFIE) and electric normal trace:
+\[\begin{aligned}
+  (\tfrac12 I-M_k)\B J_s
+    &=\B n\times\B H_{\tmop{inc}}^+,\\
+  (\tfrac12 I+K_k')\rho
+    -i\omega\epsilon\mu\,\B n\cdot S_k\B J_s
+    &=\epsilon\B n\cdot\B E_{\tmop{inc}}^+,
+\end{aligned}\]
+where \(M_k\B J_s=\B n\times(\tmop{PV})\nabla\times S_k\B J_s\) and
+\(K_k'\rho=(\tmop{PV})\B n\cdot\nabla S_k\rho\).
+
+\medskip
+Identity terms on both diagonals: a /second-kind/ starting point.
+[[[https://doi.org/10.1109/TAP.2005.861580][Taskinen--Ylä-Oijala `06]]]
+
+*** Charge--Current IE: Conservation and the Static Limit
+
+*Independent unknowns, not independent physics:*
+\(\nabla_\Gamma\cdot\B J_s=i\omega\rho\) still holds. The paper enforces
+this through an /integral/ relation,
+\[S_k(\nabla_\Gamma\cdot\B J_s)-i\omega S_k\rho=0,\]
+combined into the charge equation: no extra row, no division by \(\omega\).
+
+- *Balance:* Scale the unknowns as \(Z\B J_s\) and \(\rho/\epsilon\),
+  with \(Z=\sqrt{\mu/\epsilon}\); frequency coupling is then through \(ik\),
+  not \(1/\omega\).
+- *Static limit:* As \(k\to0\), obtain electrostatic and magnetostatic
+  equations. Fix charge modes with
+  \[\int_{\Gamma_j}\rho\,dS=Q_j
+    \quad\text{on each conductor (usually }Q_j=0\text{)}.\]
+  # The paper uses /deflation/ to remove these near-null modes.
+
+- *Still needed:* Handle-flux constraints for nontrivial topology;
+  a /combined-field/ version to remove interior resonances.
 
 ** Stokes flow
 *** Stokes: Physical Setup
