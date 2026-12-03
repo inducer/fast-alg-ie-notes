@@ -7997,30 +7997,29 @@ E(\B u)=\frac12\left(\nabla\B u+(\nabla\B u)^T\right)
 \medskip
 **Stress tensor**:
 \[
-\sigma=-pI+2\mu E(\B u).
+\sigma(\B u,p)=-pI+\underbrace{2\mu E(\B u)}_{\text{viscous stress}}.
 \]
-Second term: viscous stress.
 
 *** Towards Neumann Data
 
 **Traction vector:**
 \[
-\B t=\sigma\B n
+\B t(\B u,p)=\sigma(\B u,p)\B n
 =-p\B n+\mu\left(\nabla\B u+(\nabla\B u)^T\right)\B n
 \]
 force per unit area across a surface with unit normal \(\B n\).
 
-- Normal component: normal stress
+- normal component: normal stress
 - tangential component: shear stress.
 
-With \(\B n\) pointing from the body into the fluid, \(\B t\) is the force per
+With \(\B n\) pointing from the body into the fluid, \(\B t(\B u,p)\) is the force per
 area exerted by the fluid on the body.
 
 \medskip
 Natural analogue of Neumann data because, via integration by parts, gives, for a divergence-free test field \(\B v\),
 \[
 2\mu\int_\Omega E(\B u):E(\B v)\,dx
-=\int_{\partial \Omega}\B t\cdot\B v\,dS
+=\int_{\partial \Omega}\B t(\B u,p)\cdot\B v\,dS
 \]
 for homogeneous Stokes flow, using the outward normal of \(\Omega\).
 
@@ -8029,12 +8028,28 @@ normal flux form the boundary pair for Laplace’s equation.
 
 # Prescribing \(\partial_n\B u\) alone omits pressure and part of the viscous force.
 
+*** Resistance Problem: Force and Torque
+
+After solving for \(\B u,p\), evaluate the /fluid-side/ boundary stress.
+With \(\B n\) pointing from the body into the fluid, the hydrodynamic force
+and torque about \(\B c\) are
+\[
+\B F=\int_\Gamma \B t(\B u, p)\,dS,
+\qquad
+\B T=\int_\Gamma(\B x-\B c)\times\B t (\B u, p)\,dS,
+\]
+where
+\[
+\B t(\B u, p)=\sigma(\B u,p)\B n
+=-p\B n+2\mu E(\B u)\B n.
+\]
+
 *** BVP uniqueness: dissipation replaces the scalar energy argument
 
 For any bounded fluid region \(\Omega\), integration by parts gives
 \[
 2\mu\int_\Omega|E(\B{u})|^2\,dx
-=\int_{\partial \Omega}\B{u}\cdot\sigma \B{n}_D\,dS.
+=\int_{\partial \Omega}\B{u}\cdot\sigma(\B{u},p)\B{n}_D\,dS.
 \]
 Apply this to the difference of two solutions in a truncated exterior domain. With
 \[
@@ -8042,7 +8057,6 @@ Apply this to the difference of two solutions in a truncated exterior domain. Wi
 \]
 the boundary term at infinity vanishes. Homogeneous Dirichlet data imply \(E(\B{u})=0\).
 
-Now the interesting distinction:
 \[
 E(\B{u})=0\quad\Longrightarrow\quad \B{u}=\B{a}+\B{b}\times \B{x}.
 \]
@@ -8067,7 +8081,8 @@ Superpose point forces:
 \[
 (\mathcal S\B{q})_i(\B{x})=\int_\Gamma G_{ij}(\B{x}-\B{y})q_j(\B{y})\,dS_y.
 \]
-Each velocity potential carries an associated pressure potential.
+Each velocity potential carries an associated pressure potential; denote these by
+\(\mathcal P_S\B q\) and \(\mathcal P_D\B q\) for the single and double layers, respectively.
 
 # **Teaching emphasis:** this is a tensor fundamental solution, and its anisotropy is essential. Three independent Laplace single layers would not enforce incompressibility.
 
@@ -8083,16 +8098,17 @@ This is the stresslet double layer. Let \(+\) denote the exterior trace and \(-\
 \begin{align*}
 \gamma^\pm\mathcal S\B{q}&=V\B{q},\\
 \gamma^\pm\mathcal D\B{q}&=(\pm\tfrac12I+K)\B{q},\\
-\B{t}^+(\mathcal S\B{q})-\B{t}^-(\mathcal S\B{q})&=-\B{q},\\
-\B{t}^+(\mathcal D\B{q})-\B{t}^-(\mathcal D\B{q})&=0.
+\B{t}^+(\mathcal S\B{q},\mathcal P_S\B{q})-\B{t}^-(\mathcal S\B{q},\mathcal P_S\B{q})&=-\B{q},\\
+\B{t}^+(\mathcal D\B{q},\mathcal P_D\B{q})-\B{t}^-(\mathcal D\B{q},\mathcal P_D\B{q})&=0.
 \end{align*}
 The scalar pattern survives: single-layer velocity is continuous; double-layer
-traction is continuous. These formulas include the associated pressures.
+traction is continuous. Here \(\B t^\pm(\B u,p)\) denotes the exterior/interior
+trace of the traction of the velocity–pressure pair \((\B u,p)\).
 # https://web.ma.utexas.edu/users/og/PUBLICATIONS/paper_StokesBIE.pdf
 
 *** Trying a Representations
 
-Try \(\B{u}=\mathcal D\B{q}\). Enforcing velocity gives
+Try \(\B{u}=\mathcal D\B{q}\), \(p=\mathcal P_D\B{q}\). Enforcing velocity gives
 \[
 \boxed{(\tfrac12I+K)\B{q}=\B{g}.}
 \]
@@ -8108,21 +8124,22 @@ Consequently,
 \]
 This is weakly singular on a surface, and \(K\) is compact on the usual spaces for smooth \(\Gamma\).
 
-*** Translating Sphere?
+*** Rigid Motions?
 
-It cannot describe a translating sphere!
+Ordinary particle translation produces nonzero drag.
 
-A pure double-layer flow has
+But: A pure double-layer flow has
 \[
-\B{F}=\int_\Gamma \B{t}^+\,dS=0,\qquad
-\B{T}=\int_\Gamma(\B{x}-\B{c})\times \B{t}^+\,dS=0.
+\B{F}=\int_\Gamma \B{t}^+(\B u,p)\,dS=0,\qquad
+\B{T}=\int_\Gamma(\B{x}-\B{c})\times \B{t}^+(\B u,p)\,dS=0.
 \]
-A short explanation uses traction continuity: replace \(\B{t}^+\) by \(\B{t}^-\), then apply interior force and torque balance. Symmetry of \(\sigma\) gives torque balance.
+Why? Using traction continuity:
+- replace \(\B{t}^+(\B u,p)\) by \(\B{t}^-(\B u,p)\), then apply interior force and torque balance.
+- Symmetry of \(\sigma(\B u,p)\) gives torque balance.
 
-Ordinary particle translation produces nonzero drag. Thus **second kind does not
+Thus **second kind does not
 imply that the representation is complete**. The exterior double-layer equation
-also has the six rigid motions as null densities. This force/torque deficiency
-motivates the completed-double-layer method.
+also has the six rigid motions as null densities.
 
 # [Wiley Online Library](https://onlinelibrary.wiley.com/doi/full/10.1002/fld.4970?utm_source=chatgpt.com)
 
@@ -8132,7 +8149,7 @@ Take
 \[
 \B{u}=\mathcal D\B{q}+\eta\mathcal S\B{q},\qquad \eta>0,
 \]
-with the corresponding pressure combination. Here \(\eta\) has units \(\mu/\text{length}\); after nondimensionalization it can simply be a positive constant.
+with \(p=\mathcal P_D\B q+\eta\mathcal P_S\B q\). Here \(\eta\) has units \(\mu/\text{length}\); after nondimensionalization it can simply be a positive constant.
 
 The BIE is
 \[
@@ -8147,15 +8164,15 @@ Hebeker combined-potential formulation.
 
 Suppose \(\B{g}=0\). Exterior BVP uniqueness gives
 \[
-\B{u}^+=0,\qquad p^+=0,\qquad \B{t}^+=0.
+\B{u}^+=0,\qquad p^+=0,\qquad \B{t}^+(\B u,p)=0.
 \]
 The jump relations imply
 \[
-\B{u}^+-\B{u}^-=\B{q},\qquad \B{t}^+-\B{t}^-=-\eta \B{q}.
+\B{u}^+-\B{u}^-=\B{q},\qquad \B{t}^+(\B u,p)-\B{t}^-(\B u,p)=-\eta \B{q}.
 \]
 Hence, for the same potentials evaluated inside the body,
 \[
-\B{u}^-=-\B{q},\qquad \B{t}^-=\eta \B{q}=-\eta \B{u}^-.
+\B{u}^-=-\B{q},\qquad \B{t}^-(\B u,p)=\eta \B{q}=-\eta \B{u}^-.
 \]
 Apply the interior energy identity:
 \[
@@ -8173,9 +8190,9 @@ Both sides force \(\B{u}^-|_\Gamma=0\), so \(\B{q}=0\).
 | Swimming       | Shape change or slip            | $\B U,\B\Omega$            |
 | Imposed flow   | $\B u^\infty$, loads or motion   | Disturbance, response      |
 | Interior flow  | Wall velocity                   | $\B u,p$                   |
-| Traction       | Traction $\B t$                 | $\B u,p$                   |
-| Mixed BCs      | $\B u$ or $\B t$ on each part    | Remaining data, flow       |
-| Two fluids     | Interface, $\mu^\pm$, $[\B t]$  | $\B u^\pm,p^\pm$           |
+| Traction       | Traction $\B t(\B u,p)$        | $\B u,p$                   |
+| Mixed BCs      | $\B u$ or $\B t(\B u,p)$ on each part | Remaining data, flow       |
+| Two fluids     | Interface, $\mu^\pm$, $[\B t(\B u,p)]$ | $\B u^\pm,p^\pm$           |
 | Free boundary  | Initial shape, interface forces | Flow, interface motion     |
 | Membrane       | Shape, elastic law              | Flow, deformation          |
 *** Stokes’ paradox: exterior flow in 2D
